@@ -372,59 +372,76 @@ ul {
   justify-content: center;
 }
 
-.avatar-ring {
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
+.terminal-window {
+  width: 340px;
+  background: #0d1117;
   border: 1px solid var(--border-strong);
-  background: var(--surface);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 24px 64px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(244, 163, 54, 0.06);
+  animation: float 6s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.terminal-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  position: relative;
-  box-shadow: 0 0 60px rgba(244, 163, 54, 0.06);
-  animation: float 6s ease-in-out infinite;
-}
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  background: #161b22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.avatar-placeholder {
-  opacity: 0.8;
+.terminal-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dot-red {
+  background: #ff5f57;
+}
+.dot-yellow {
+  background: #febc2e;
+}
+.dot-green {
+  background: #28c840;
 }
 
-.avatar-badge,
-.avatar-badge-2,
-.avatar-badge-3 {
-  position: absolute;
-  background: var(--surface-alt);
-  border: 1px solid var(--border-strong);
-  border-radius: 100px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.75rem;
+.terminal-title {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
-  white-space: nowrap;
+  opacity: 0.6;
 }
-.avatar-badge {
-  top: 20px;
-  right: -20px;
+
+.terminal-body {
+  padding: 1.1rem 1.2rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #c9d1d9;
+  min-height: 220px;
+}
+
+.t-cmd {
   color: var(--accent);
-  border-color: rgba(244, 163, 54, 0.3);
-  background: var(--accent-dim);
 }
-.avatar-badge-2 {
-  bottom: 40px;
-  left: -20px;
+.t-out {
+  color: #8b949e;
 }
-.avatar-badge-3 {
-  top: 80px;
-  left: -30px;
+.t-ok {
+  color: #28c840;
+}
+.t-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 0.9em;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
 }
 
 /* Hero scroll hint */
